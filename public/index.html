@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounts Payable</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+    <symbol id="i-bills" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></symbol>
+    <symbol id="i-vendors" viewBox="0 0 24 24"><path d="M4 10l1.5-5h13L20 10M5 10v10h14V10M4 10h16M10 20v-5h4v5"/></symbol>
+    <symbol id="i-org" viewBox="0 0 24 24"><path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></symbol>
+    <symbol id="i-pane" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M15 6v12M18 8.5v7"/></symbol>
+    <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM9 4v16M16 9l-3 3 3 3"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.1"/></symbol>
+    <pattern id="pattern" width="200" height="130" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path transform="rotate(-10 30 35)" d="M18 15h24v38l-6-4-6 4-6-4-6 4zM24 25h12M24 33h12"/>
+        <path transform="rotate(8 92 30)" d="M74 26l18-11 18 11zM78 30v14M87 30v14M97 30v14M106 30v14M74 48h36"/>
+        <g transform="rotate(-6 160 35)"><circle cx="160" cy="35" r="15"/><path d="M165 29q-5-4-9 0t4 6 4 7-10 0M160 24v22"/></g>
+        <path transform="rotate(10 50 95)" d="M32 110h36M37 110V96h6v14M48 110V84h6v26M59 110V90h6v20"/>
+        <path transform="rotate(-12 125 95)" d="M105 83h40v25h-40zM105 91h40M111 101h10"/>
+        <circle cx="180" cy="88" r="5"/><circle cx="85" cy="78" r="1.5"/><circle cx="130" cy="62" r="2"/><path d="M8 78a10 10 0 0 1 12-6M172 115a9 9 0 0 0 14 3"/>
+      </g>
+    </pattern>
+  </defs>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<aside class="side">
+  <div class="brand"><span class="logo" aria-hidden="true">AP</span><span class="label">Accounts Payable</span></div>
+  <nav aria-label="Main" id="nav">
+    <a href="#/home" data-page="home" title="Home"><svg class="ico"><use href="#i-home"/></svg><span class="label">Home</span></a>
+    <a href="#/bills" data-page="bills" title="Bills"><svg class="ico"><use href="#i-bills"/></svg><span class="label">Bills</span></a>
+    <a href="#/vendors" data-page="vendors" title="Vendors"><svg class="ico"><use href="#i-vendors"/></svg><span class="label">Vendors</span></a>
+  </nav>
+  <div class="side-foot">
+    <a href="/login" title="Change Zoho account"><svg class="ico"><use href="#i-user"/></svg><span class="label">Change Zoho account</span></a>
+    <button type="button" id="pane" title="Switch light or dark pane"><svg class="ico"><use href="#i-pane"/></svg><span class="label" id="pane-label">Dark pane</span></button>
+    <button type="button" id="collapse" title="Collapse or expand sidebar"><svg class="ico"><use href="#i-collapse"/></svg><span class="label">Collapse</span></button>
+  </div>
+</aside>
+<div class="work">
+  <header class="top">
+    <label class="search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="search" type="search" placeholder="Search vendor or bill number ( / )" aria-label="Search vendor or bill number"></label>
+    <label class="org"><svg class="ico" aria-hidden="true"><use href="#i-org"/></svg>
+      <select id="org" aria-label="Organization"><option value="">All organizations</option></select></label>
+    <span class="sync" id="status" role="status"></span>
+    <button type="button" class="btn" id="refresh"><svg class="ico" aria-hidden="true"><use href="#i-sync"/></svg><span>Refresh</span></button>
+  </header>
+  <div id="error" class="alert bad" role="alert" hidden></div>
+  <main id="main" tabindex="-1"></main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
